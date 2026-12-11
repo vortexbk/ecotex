@@ -23,10 +23,9 @@
 .intro-screen:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,#030409b8 100%)}
 #introCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .intro-core{position:relative;z-index:3;width:min(92vw,850px);text-align:center;padding:30px 12px;transform:translateY(10px)}
-.intro-emblem{width:76px;height:76px;margin:0 auto 25px;position:relative;display:grid;place-items:center;opacity:0;transform:scale(.45) rotate(-35deg);animation:emblemIn 1s .35s cubic-bezier(.16,1,.3,1) forwards}
-.intro-emblem:before,.intro-emblem:after{content:"";position:absolute;inset:3px;border:1px solid #ff936b99;border-radius:22px;transform:rotate(45deg);box-shadow:0 0 34px #ff754a26,inset 0 0 22px #9b8cff20}
-.intro-emblem:after{inset:-7px;border-color:#a99aff66;border-radius:28px;transform:rotate(0deg);animation:emblemPulse 3s 1.5s ease-in-out infinite}
-.intro-emblem span{font:800 30px Manrope,sans-serif;letter-spacing:-.1em;color:#fff;text-shadow:0 0 24px #ff9a71}
+.intro-emblem{width:116px;height:84px;margin:0 auto 20px;position:relative;display:grid;place-items:center;opacity:0;transform:scale(.65) rotate(-12deg);animation:emblemIn 1s .35s cubic-bezier(.16,1,.3,1) forwards}
+.intro-emblem svg{display:block;width:100%;height:100%;overflow:visible}
+.intro-emblem path{filter:none}
 .intro-orbit{position:absolute;left:50%;top:50%;width:min(70vw,630px);height:170px;border:1px solid #a994ff30;border-radius:50%;transform:translate(-50%,-50%) rotate(-17deg) scale(.65);opacity:0;animation:orbitIn 1.4s .7s ease forwards,orbitTurn 18s 2.1s linear infinite}
 .intro-orbit:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;left:13%;top:17%;background:#ff9870;box-shadow:0 0 20px 5px #ff754a99}
 .intro-orbit.two{width:min(58vw,520px);height:245px;border-color:#ff9b7840;transform:translate(-50%,-50%) rotate(54deg) scale(.55);animation:orbitIn2 1.5s .85s ease forwards,orbitTurn2 24s 2.3s linear infinite}
@@ -53,7 +52,7 @@
 @keyframes founderIn{to{opacity:1;transform:translateY(0)}}
 @keyframes captionIn{to{opacity:1}}
 @keyframes progressRun{to{width:100%}}
-@media(max-width:600px){.intro-emblem{width:60px;height:60px;margin-bottom:22px}.intro-orbit{height:130px}.intro-orbit.two{height:180px}.intro-founder{font-size:10px;letter-spacing:.2em}.intro-bottom{left:18px;right:18px;bottom:23px}.intro-caption{letter-spacing:.18em}}
+@media(max-width:600px){.intro-emblem{width:94px;height:68px;margin-bottom:18px}.intro-orbit{height:130px}.intro-orbit.two{height:180px}.intro-founder{font-size:10px;letter-spacing:.2em}.intro-bottom{left:18px;right:18px;bottom:23px}.intro-caption{letter-spacing:.18em}}
 @media(prefers-reduced-motion:reduce){.intro-screen{display:none!important}}
 
 </style>
@@ -63,7 +62,13 @@
   <canvas id="introCanvas" aria-hidden="true"></canvas>
   <div class="intro-orbit"></div><div class="intro-orbit two"></div>
   <div class="intro-core">
-    <div class="intro-emblem"><span>E</span></div>
+    <div class="intro-emblem" aria-label="ECOTEX E X logo">
+      <svg viewBox="0 0 80 60" role="img" aria-hidden="true">
+        <path d="M5 7H51L59 15H18L12 21H47L39 29H14L9 34H50L42 42H5L0 37V13Z" fill="#f3f5f8"/>
+        <path d="M27 55 61 3H73L39 55Z" fill="#ff754a"/>
+        <path d="M48 36 58 26 75 55H62Z" fill="#9b8cff"/>
+      </svg>
+    </div>
     <h1 class="intro-title"><span class="eco">ECO</span><span class="tex">TEX</span></h1>
     <div class="intro-rule"></div>
     <div class="intro-founder">VORTEX_BK</div>
