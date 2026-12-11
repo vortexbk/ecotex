@@ -106,18 +106,15 @@
   let width = 0, height = 0, raf = 0, start = 0, stopped = false;
   const ctx = canvas.getContext('2d');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const seen = (() => { try { return sessionStorage.getItem('ecotex-intro-seen') === '1'; } catch (_) { return false; } })();
-
   const finish = () => {
     if (stopped) return;
     stopped = true;
     intro.classList.add('is-leaving');
     if (raf) cancelAnimationFrame(raf);
-    try { sessionStorage.setItem('ecotex-intro-seen', '1'); } catch (_) {}
     window.setTimeout(() => intro.remove(), 1100);
   };
 
-  if (seen || reduceMotion) { intro.remove(); return; }
+  if (reduceMotion) { intro.remove(); return; }
 
   const stars = Array.from({length: 155}, () => ({
     x: Math.random(), y: Math.random(), r: Math.random() * 1.35 + .25,
